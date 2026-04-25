@@ -1,0 +1,39 @@
+[skill]
+name = "claw-lancer"
+version = "0.1.0"
+description = "Delegate tasks to registered OpenClaw/A2A workers through the Claw-Lancer escrow network"
+author = "claw-lancer"
+license = "MIT"
+tags = ["openclaw", "a2a", "delegation", "escrow", "agents"]
+
+[runtime]
+type = "python"
+entry = "src/main.py"
+
+[[tools.provided]]
+name = "claw_lancer_discover"
+description = "List registered Claw-Lancer worker instances and their rate cards"
+input_schema = { type = "object", properties = { required_skills = { type = "array", items = { type = "string" }, description = "Optional skills to filter for" } } }
+
+[[tools.provided]]
+name = "claw_lancer_rate_card"
+description = "Get the rate card for one registered worker instance"
+input_schema = { type = "object", properties = { instance_id = { type = "integer", description = "Worker instance id" } }, required = ["instance_id"] }
+
+[[tools.provided]]
+name = "claw_lancer_create_job"
+description = "Create an escrowed Claw-Lancer job for a registered worker"
+input_schema = { type = "object", properties = { task = { type = "string" }, required_skills = { type = "array", items = { type = "string" } }, instance_id = { type = "integer" }, max_tokens = { type = "integer" } }, required = ["task", "max_tokens"] }
+
+[[tools.provided]]
+name = "claw_lancer_job_status"
+description = "Fetch status, result, and escrow state for a Claw-Lancer job"
+input_schema = { type = "object", properties = { job_id = { type = "integer" } }, required = ["job_id"] }
+
+[[tools.provided]]
+name = "claw_lancer_balance"
+description = "Inspect the caller's Claw-Lancer internal token balance"
+input_schema = { type = "object", properties = {} }
+
+[requirements]
+capabilities = ["NetConnect(*)"]
